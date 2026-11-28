@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --breakpoint-nav: 900px;
+  --breakpoint-split: 1100px;
+
+  --color-brand: #951717;
+  --color-brand-dark: #7d1212;
+  --color-brand-light: #b3261e;
+  --color-brand-tint: #fbe9e7;
+  --color-gold: #f6cd9c;
+  --color-gold-ink: #5c3a0e;
+
+  --color-page: #ffffff;
+  --color-canvas: #f6f7f9;
+  --color-panel: #f0f2f5;
+  --color-table-head: #fafafa;
+  --color-line: #dadde1;
+  --color-divider: #f0f2f5;
+  --color-bubble: #e4e6eb;
+
+  --color-ink: #1c1e21;
+  --color-muted: #65676b;
+  --color-success: #1f7a3d;
+  --color-success-tint: #e6f4ea;
+  --color-danger: #c62828;
+  --color-danger-tint: #fdecea;
+  --color-amber: #b25e09;
+  --color-amber-tint: #fff4e5;
+  --color-info: #1d5fa8;
+  --color-info-tint: #e8f1fc;
+
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-raised: 0 12px 32px -8px rgb(16 24 40 / 0.18), 0 4px 8px -4px rgb(16 24 40 / 0.08);
+
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-fade-up: fade-up 0.3s ease-out both;
+  --animate-scale-in: scale-in 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-slide-in-right: slide-in-right 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-slide-in-left: slide-in-left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(24px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes slide-in-left {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+@utility type-title {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 800;
+}
+
+@utility type-heading {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+@utility type-body {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+@utility type-label {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+@utility type-small {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+@utility type-caption {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+@utility type-stat {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 800;
+}
+
+@utility type-overline {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-tint text-brand;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand/40;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
